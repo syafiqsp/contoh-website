@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suluh, lampu gantung untuk rumah</title><meta name="description" content="Contoh landing page toko lampu gantung"><meta name="robots" content="noindex"><link rel="stylesheet" href="gaya.css"></head><body>
+<p class="contoh">Contoh desain. Toko, produk, dan harga di laman ini fiktif.</p>
+<section class="pembuka"><header class="kepala"><a class="merek" href="index.html">Suluh</a><nav><a href="katalog.html">Katalog</a><a href="#ruang">Pilih ruangan</a><a href="#ukur">Ukur kabel</a></nav><button class="saklar" aria-pressed="false"><span>Siang</span><i></i></button></header>
+<div class="gantung" id="gantung"></div>
+<div class="isi"><h1>Lampu gantung untuk langit-langit yang biasa saja</h1><p>Semua lampu kami dirancang untuk plafon 2,6 sampai 3,2 meter. Klik lampunya untuk melihat nyalanya.</p><a class="tombol" href="katalog.html">Lihat katalog</a></div></section>
+<section class="bagian" id="ruang"><h2>Mulai dari ruangannya</h2><p>Setiap ruangan butuh terang yang berbeda. Pilih ruangan untuk melihat lampu yang cocok.</p><div class="ruang">
+<a href="katalog.html?ruang=Ruang makan"><h3>Ruang makan</h3><span>800 lumen</span><span>Digantung rendah, tepat di atas meja</span><u>Lihat lampu</u></a>
+<a href="katalog.html?ruang=Dapur"><h3>Dapur</h3><span>600–1.000 lumen</span><span>Terang merata dan mudah dilap</span><u>Lihat lampu</u></a>
+<a href="katalog.html?ruang=Kamar tidur"><h3>Kamar tidur</h3><span>470–600 lumen</span><span>Cahaya lembut, tidak menyilaukan saat berbaring</span><u>Lihat lampu</u></a>
+<a href="katalog.html?ruang=Teras"><h3>Teras</h3><span>470 lumen</span><span>Untuk teras beratap</span><u>Lihat lampu</u></a></div></section>
+<section class="bagian ukur" id="ukur"><div><h2>Berapa panjang kabel di atas meja makan?</h2><label for="plafon">Tinggi plafon: <output id="tp">2,8</output> meter</label><input type="range" id="plafon" min="2.6" max="3.2" step="0.1" value="2.8"><span class="hasil" id="kabel"></span><p>Dihitung untuk meja setinggi 75 cm, lampu setinggi 25 cm, dan jarak 75 cm dari meja ke bawah lampu.</p></div><div id="gambar"></div></section>
+<section class="bagian"><h2>Paling sering dipilih</h2><div class="baris" id="pilihan"></div><a class="tombol" href="katalog.html">Lihat semua lampu</a></section>
+<footer class="kaki"><div><span class="merek">Suluh</span><p>Lampu gantung untuk rumah dengan langit-langit biasa.</p></div><div><h3>Toko</h3><p>Senin sampai Sabtu, 09.00–17.00</p></div><div><h3>Pengiriman</h3><p>Dikemas dengan peti kayu dan busa. Pecah di jalan, kami ganti.</p></div><p class="catatan">Contoh desain oleh Fatahillah Syafiq. Nama toko, produk, dan harga fiktif.</p></footer><dialog aria-label="Rincian produk"></dialog>
+<script src="lampu.js"></script><script>
+const g=document.getElementById('gantung');
+g.innerHTML=[['lonceng','#f0b323',190,'g1','Lonceng Pagi'],['kubah','#cf4229',90,'g2','Kubah Senja'],['silinder','#1f6a57',250,'g3','Tabung hijau']].map(x=>'<button class="'+x[3]+'" aria-pressed="false" aria-label="Nyalakan '+x[4]+'">'+lampu(x[0],x[1],x[2])+'</button>').join('');
+const bs=[...g.children],s=document.querySelector('.saklar');
+const atur=(b,on)=>{b.classList.toggle('nyala',on);b.setAttribute('aria-pressed',on)};
+const suasana=m=>{document.body.classList.toggle('malam',m);s.setAttribute('aria-pressed',m);s.firstChild.textContent=m?'Malam':'Siang'};
+bs.forEach(b=>b.onclick=()=>{atur(b,!b.classList.contains('nyala'));suasana(bs.some(x=>x.classList.contains('nyala')))});
+s.onclick=()=>{const m=!document.body.classList.contains('malam');suasana(m);bs.forEach(b=>atur(b,m))};
+document.getElementById('pilihan').innerHTML=[0,3,4].map(i=>kartu(PRODUK[i])).join('');
+const pl=document.getElementById('plafon');
+function ukur(){const t=+pl.value,k=Math.round((t-1.75)*100);document.getElementById('tp').textContent=t.toFixed(1).replace('.',',');document.getElementById('kabel').textContent=k+' cm';
+ const sk=130,H=3.35*sk,atas=H-t*sk,lb=H-1.75*sk;
+ document.getElementById('gambar').innerHTML='<svg viewBox="0 0 520 '+(H+16)+'" role="img" aria-label="Kabel '+k+' cm dari plafon '+t.toFixed(1)+' meter"><rect x="0" y="'+(atas-12)+'" width="520" height="12" fill="#16263a"/><rect x="0" y="'+H+'" width="520" height="12" fill="#16263a"/><path d="M250 '+atas+'V'+lb+'" stroke="#16263a" stroke-width="4"/><path d="M196 '+(lb+32.5)+'a54 34 0 0 1 108 0z" fill="#cf4229"/><path d="M206 '+(lb+34)+'h88l70 '+(.75*sk-2)+'H136z" fill="#fff" fill-opacity=".55"/><path d="M90 '+(H-.75*sk)+'h320v12H90zM112 '+(H-.75*sk)+'h12V'+H+'h-12zM376 '+(H-.75*sk)+'h12V'+H+'h-12z" fill="#16263a"/><path d="M440 '+atas+'V'+lb+'M430 '+atas+'h20M430 '+lb+'h20" stroke="#16263a" stroke-width="2.5"/><text x="454" y="'+((atas+lb)/2+6)+'" font-family="Teks" font-weight="700" font-size="19" fill="#16263a">'+k+' cm</text></svg>'}
+pl.oninput=ukur;ukur();
+</script></body></html>

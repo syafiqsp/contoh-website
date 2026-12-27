@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Katalog lampu Suluh</title><meta name="robots" content="noindex"><link rel="stylesheet" href="gaya.css"></head><body>
+<p class="contoh">Contoh desain. Toko, produk, dan harga di laman ini fiktif.</p>
+<div class="atas"><header class="kepala"><a class="merek" href="index.html">Suluh</a><nav><a href="katalog.html" aria-current="page">Katalog</a><a href="index.html#ruang">Pilih ruangan</a><a href="index.html#ukur">Ukur kabel</a></nav></header><div class="judul"><h1>Semua lampu</h1></div></div>
+<form class="saring" onsubmit="return false"><fieldset id="ruang"><legend>Ruangan</legend></fieldset><div class="kolom"><label for="cari">Cari nama atau bahan</label><input id="cari" type="search" placeholder="Misalnya rotan"></div><div class="kolom"><label for="urut">Urutkan</label><select id="urut"><option value="">Pilihan toko</option><option value="1">Harga terendah</option><option value="-1">Harga tertinggi</option></select></div></form>
+<p class="hitung" id="hitung" role="status"></p><main class="rak" id="rak"></main>
+<footer class="kaki"><div><span class="merek">Suluh</span><p>Lampu gantung untuk rumah dengan langit-langit biasa.</p></div><div><h3>Toko</h3><p>Senin sampai Sabtu, 09.00–17.00</p></div><div><h3>Pengiriman</h3><p>Dikemas dengan peti kayu dan busa. Pecah di jalan, kami ganti.</p></div><p class="catatan">Contoh desain oleh Fatahillah Syafiq. Nama toko, produk, dan harga fiktif.</p></footer><dialog aria-label="Rincian produk"></dialog>
+<script src="lampu.js"></script><script>
+const R=['Semua',...new Set(PRODUK.map(p=>p.r))];let pilih=new URLSearchParams(location.search).get('ruang');if(!R.includes(pilih))pilih='Semua';
+const el=i=>document.getElementById(i);
+el('ruang').insertAdjacentHTML('beforeend',R.map(r=>'<button type="button" data-r="'+r+'">'+r+'</button>').join(''));
+function tampil(){const q=el('cari').value.trim().toLowerCase(),u=+el('urut').value;
+ let d=PRODUK.filter(p=>(pilih==='Semua'||p.r===pilih)&&(p.n+' '+p.m).toLowerCase().includes(q));if(u)d.sort((a,b)=>u*(a.h-b.h));
+ document.querySelectorAll('#ruang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===pilih));
+ el('hitung').textContent=d.length+' lampu';
+ el('rak').innerHTML=d.length?d.map(kartu).join(''):'<div class="kosong"><h2>Tidak ada lampu yang cocok</h2><p>Coba kata lain atau tampilkan semua ruangan.</p><button class="tombol" type="button" id="ulang">Tampilkan semua</button></div>';
+ if(el('ulang'))el('ulang').onclick=()=>{pilih='Semua';el('cari').value='';tampil()}}
+el('ruang').onclick=e=>{if(e.target.dataset.r){pilih=e.target.dataset.r;tampil()}};el('cari').oninput=tampil;el('urut').onchange=tampil;tampil();
+</script></body></html>
